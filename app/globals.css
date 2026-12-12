@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for Theme Switching */
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 241, 245, 249;
+}
+
+.dark {
+  --foreground-rgb: 241, 245, 249;
+  --background-start-rgb: 15, 23, 42;
+  --background-end-rgb: 30, 41, 59;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-light-bg dark:bg-dark-bg text-light-text-primary dark:text-dark-text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-slate-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-najot-green-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-najot-green-600;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+
+  /* Glassmorphism Effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+  }
+
+  /* Card with Glassmorphism */
+  .glass-card {
+    @apply glass dark:glass-dark rounded-2xl shadow-glass;
+  }
+
+  /* Neon Glow Text */
+  .text-neon-green {
+    @apply text-najot-green-500;
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+
+  .text-neon-yellow {
+    @apply text-najot-yellow-500;
+    text-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+  }
+
+  /* Gradient Text */
+  .text-gradient {
+    @apply bg-gradient-to-r from-najot-green-400 to-najot-green-600 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-yellow {
+    @apply bg-gradient-to-r from-najot-yellow-400 to-najot-yellow-600 bg-clip-text text-transparent;
+  }
+
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:scale-105 hover:-translate-y-1;
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-300 hover:shadow-neon-green;
+  }
+
+  /* Progress Bar Glow */
+  .progress-glow {
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+
+  /* Button Variants */
+  .btn-primary {
+    @apply bg-najot-green-500 hover:bg-najot-green-600 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-neon-green;
+  }
+
+  .btn-secondary {
+    @apply bg-najot-yellow-500 hover:bg-najot-yellow-600 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 hover:shadow-neon-yellow;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent border-2 border-najot-green-500 text-najot-green-500 hover:bg-najot-green-500 hover:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300;
+  }
+
+  /* Background Patterns */
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Text Selection */
+  ::selection {
+    @apply bg-najot-green-500 text-white;
+  }
+
+  /* Focus Styles */
+  .focus-visible {
+    @apply outline-none ring-2 ring-najot-green-500 ring-offset-2 ring-offset-slate-900;
+  }
+
+  /* Container Utilities */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Animated Gradient Background */
+  .bg-animated-gradient {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #334155 100%);
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Card Hover Effect */
+  .card-interactive {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl cursor-pointer;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply animate-pulse bg-slate-200 dark:bg-slate-700 rounded;
+  }
+}
+
+/* Component Specific Styles */
+@layer components {
+
+  /* Input Field Styles */
+  .input-field {
+    @apply w-full px-4 py-3 bg-light-elevated dark:bg-dark-surface rounded-xl border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-najot-green-500 transition-all duration-300;
+  }
+
+  /* Badge Styles */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply badge bg-najot-green-100 text-najot-green-800 dark:bg-najot-green-900 dark:text-najot-green-200;
+  }
+
+  .badge-warning {
+    @apply badge bg-najot-yellow-100 text-najot-yellow-800 dark:bg-najot-yellow-900 dark:text-najot-yellow-200;
+  }
+
+  .badge-info {
+    @apply badge bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-light-surface dark:bg-dark-surface rounded-2xl shadow-lg border border-slate-200 dark:border-slate-700 p-6;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-2xl hover:-translate-y-1;
+  }
+}
+
+/* Animation Delays for Staggered Animations */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
